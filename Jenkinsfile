@@ -6,6 +6,7 @@ pipeline {
         IMAGE_NAME = 'foodies-restaurant'
         CONTAINER_NAME = 'foodies-container'
         HOST_PORT = '8085'
+        EMAIL_TO = 'prathyushakora@gmail.com'
     }
 
     stages {
@@ -13,10 +14,48 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Checking out source code from GitHub'
+
                 git branch: 'main',
                     url: 'https://github.com/Prathyusha557/foodies-restaurant-website.git'
+            }
 
-            
+            post {
+                success {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "SUCCESS: Checkout Stage - Build ${BUILD_NUMBER}",
+                        body: """
+                        Hello,
+
+                        Checkout stage completed successfully.
+
+                        Project: Foodies Restaurant
+                        Stage: Checkout
+                        Build Number: ${BUILD_NUMBER}
+                        Status: SUCCESS
+
+                        Regards,
+                        Jenkins
+                        """
+                    )
+                }
+
+                failure {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "FAILED: Checkout Stage - Build ${BUILD_NUMBER}",
+                        body: """
+                        Checkout stage failed.
+
+                        Project: Foodies Restaurant
+                        Stage: Checkout
+                        Build Number: ${BUILD_NUMBER}
+                        Status: FAILURE
+
+                        Please check Jenkins Console Output.
+                        """
+                    )
+                }
             }
         }
 
@@ -27,6 +66,39 @@ pipeline {
                 sh '''
                     docker build -t ${IMAGE_NAME}:latest .
                 '''
+            }
+
+            post {
+                success {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "SUCCESS: BuildDockerImage - Build ${BUILD_NUMBER}",
+                        body: """
+                        Docker image built successfully.
+
+                        Project: Foodies Restaurant
+                        Stage: BuildDockerImage
+                        Image: ${IMAGE_NAME}:latest
+                        Status: SUCCESS
+                        """
+                    )
+                }
+
+                failure {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "FAILED: BuildDockerImage - Build ${BUILD_NUMBER}",
+                        body: """
+                        Docker image build failed.
+
+                        Project: Foodies Restaurant
+                        Stage: BuildDockerImage
+                        Status: FAILURE
+
+                        Please check Jenkins Console Output.
+                        """
+                    )
+                }
             }
         }
 
@@ -43,6 +115,40 @@ pipeline {
                     -p ${HOST_PORT}:80 \
                     ${IMAGE_NAME}:latest
                 '''
+            }
+
+            post {
+                success {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "SUCCESS: DeployContainer - Build ${BUILD_NUMBER}",
+                        body: """
+                        Docker container deployed successfully.
+
+                        Project: Foodies Restaurant
+                        Stage: DeployContainer
+                        Container: ${CONTAINER_NAME}
+                        Host Port: ${HOST_PORT}
+                        Status: SUCCESS
+                        """
+                    )
+                }
+
+                failure {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "FAILED: DeployContainer - Build ${BUILD_NUMBER}",
+                        body: """
+                        Docker container deployment failed.
+
+                        Project: Foodies Restaurant
+                        Stage: DeployContainer
+                        Status: FAILURE
+
+                        Please check Jenkins Console Output.
+                        """
+                    )
+                }
             }
         }
 
@@ -63,16 +169,61 @@ pipeline {
                     exit 1
                 '''
             }
+
+            post {
+                success {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "SUCCESS: VerifyWebsite - Build ${BUILD_NUMBER}",
+                        body: """
+                        Website verification completed successfully.
+
+                        Project: Foodies Restaurant
+                        Stage: VerifyWebsite
+                        URL: http://127.0.0.1:${HOST_PORT}
+                        Status: SUCCESS
+                        """
+                    )
+                }
+
+                failure {
+                    emailext(
+                        to: "${EMAIL_TO}",
+                        subject: "FAILED: VerifyWebsite - Build ${BUILD_NUMBER}",
+                        body: """
+                        Website verification failed.
+
+                        Project: Foodies Restaurant
+                        Stage: VerifyWebsite
+                        Status: FAILURE
+
+                        Please check Docker container logs.
+                        """
+                    )
+                }
+            }
         }
     }
 
     post {
         success {
             echo 'Foodies Restaurant CI/CD Pipeline Successful!'
+
+            emailext(
+                to: "${EMAIL_TO}",
+                subject: "PIPELINE SUCCESS - Build ${BUILD_NUMBER}",
+                body: "All four stages completed successfully!"
+            )
         }
 
         failure {
             echo 'Foodies Restaurant CI/CD Pipeline Failed!'
+
+            emailext(
+                to: "${EMAIL_TO}",
+                subject: "PIPELINE FAILED - Build ${BUILD_NUMBER}",
+                body: "Foodies Restaurant CI/CD pipeline failed. Please check Jenkins Console Output."
+            )
         }
     }
 }
