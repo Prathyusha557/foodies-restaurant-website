@@ -22,7 +22,7 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "SUCCESS: Checkout Stage - Build ${BUILD_NUMBER}",
                         body: """
                         Hello,
@@ -42,7 +42,7 @@ pipeline {
 
                 failure {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "FAILED: Checkout Stage - Build ${BUILD_NUMBER}",
                         body: """
                         Checkout stage failed.
@@ -71,7 +71,7 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "SUCCESS: BuildDockerImage - Build ${BUILD_NUMBER}",
                         body: """
                         Docker image built successfully.
@@ -86,7 +86,7 @@ pipeline {
 
                 failure {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "FAILED: BuildDockerImage - Build ${BUILD_NUMBER}",
                         body: """
                         Docker image build failed.
@@ -120,7 +120,7 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "SUCCESS: DeployContainer - Build ${BUILD_NUMBER}",
                         body: """
                         Docker container deployed successfully.
@@ -136,7 +136,7 @@ pipeline {
 
                 failure {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "FAILED: DeployContainer - Build ${BUILD_NUMBER}",
                         body: """
                         Docker container deployment failed.
@@ -173,7 +173,7 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "SUCCESS: VerifyWebsite - Build ${BUILD_NUMBER}",
                         body: """
                         Website verification completed successfully.
@@ -188,7 +188,7 @@ pipeline {
 
                 failure {
                     emailext(
-                        to: "${EMAIL_TO}",
+                        to: "${prathyushakora@gmail.com}",
                         subject: "FAILED: VerifyWebsite - Build ${BUILD_NUMBER}",
                         body: """
                         Website verification failed.
@@ -210,7 +210,7 @@ pipeline {
             echo 'Foodies Restaurant CI/CD Pipeline Successful!'
 
             emailext(
-                to: "${EMAIL_TO}",
+                to: "${prathyushakora@gmail.com}",
                 subject: "PIPELINE SUCCESS - Build ${BUILD_NUMBER}",
                 body: "All four stages completed successfully!"
             )
@@ -220,7 +220,7 @@ pipeline {
             echo 'Foodies Restaurant CI/CD Pipeline Failed!'
 
             emailext(
-                to: "${EMAIL_TO}",
+                to: "${prathyushakora@gmail.com}",
                 subject: "PIPELINE FAILED - Build ${BUILD_NUMBER}",
                 body: "Foodies Restaurant CI/CD pipeline failed. Please check Jenkins Console Output."
             )
